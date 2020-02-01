@@ -14,6 +14,84 @@ This API returns accurate live location and related data of vehicles, assets & p
 #### Historical Location
 This API is used to get the historical location information as well as related additional information for a vehicle. This API can be used thus to create customized reports for users of your apps for different use cases, e.g.: plot the vehicle's past movements on map or get a historical graph of change in a vehicle's altitude.
 
+# Proguard
+Using proguard? You must include following lines in proguard configuration file if you are using search functions in SDK
+
+~~~
+-keepattributes Signature 
+-keepattributes *Annotation* 
+-keepattributes EnclosingMethod 
+-keep class sun.misc.Unsafe { *; } 
+-keep class com.google.gson.stream.** { *; } 
+-keep class com.mmi.services.apis.distance.** { 
+      <fields>; 
+      <methods>; 
+} 
+-keep class com.mmi.services.apis.distance.models.** { 
+      <fields>; 
+      <methods>; 
+}
+-keep class com.mmi.services.apis.geocoding.** { 
+      <fields>; 
+      <methods>; 
+} 
+-keep class com.mmi.services.apis.reversegeocode.** { 
+      <fields>; 
+      <methods>; 
+} 
+-keep class com.mmi.services.apis.directions.** { 
+       <fields>; 
+       <methods>; 
+}
+-keep class com.mmi.services.apis.directions.models.** { 
+       <fields>; 
+       <methods>; 
+}
+-keep class com.mmi.services.apis.autosuggest.** { 
+        <fields>; 
+        <methods>; 
+}
+-keep class com.mmi.services.apis.autosuggest.model.** { 
+        <fields>; 
+        <methods>; 
+}
+-keep class com.mmi.services.api.distance.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.api.distance.models.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.api.nearby.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.api.nearby.model.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.api.eloc.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.account.** { 
+         <fields>; 
+         <methods>; 
+} 
+-keep class com.mmi.services.api.** { 
+        <fields>; 
+        <methods>; 
+} 
+-keep class com.mmi.services.api.textsearch.** { 
+        <fields>; 
+        <methods>;
+}
+-keep class com.mmi.services.utils.** { 
+        <fields>; 
+        <methods>;
+}
+~~~
 For any queries and support, please contact: 
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
