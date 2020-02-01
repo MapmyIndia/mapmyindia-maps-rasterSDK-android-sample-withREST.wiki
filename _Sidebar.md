@@ -13,4 +13,10 @@
         - [Marker Clustering](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki#marker-clustering)
         - [Polylines](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki#polylines)
         - [Polygons](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki#polygons)
+- [Search API's](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#search-apis)
+    - [AutoSuggest](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#auto-suggest)
+    - [Geocoding](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#geocoding)
+    - [Reverse Geocoding](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#reverse-geocoding)
+    - [Nearby Places](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#nearby-places)
+    - [eLoc / Place Details](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Search-API's#eloc--place-details)
 
