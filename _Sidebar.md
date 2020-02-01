@@ -22,3 +22,4 @@
 - [Routes & Navigation API](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Routes-&-Navigation-API's)
     - [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Routes-&-Navigation-API's#routing-api)
     - [Driving Distance Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Routes-&-Navigation-API's#driving-distance-matrix-api)
+- [Telematics](https://github.com/MapmyIndia/mapmyindia-maps-rasterSDK-android-sample-withREST/wiki/Telematics#telematics)
