@@ -1,3 +1,4 @@
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 ## Add a MapmyIndiaMap to your application
 
@@ -21,6 +22,7 @@ Follow these steps to load a MapmyIndiaMap in your project –
   ~~~
  - Create the main activity (MainActivity.java):
 
+#### Java
 ~~~java
 public class MainActivity extends Activity {  
   
@@ -39,8 +41,27 @@ public class MainActivity extends Activity {
   }  
 }
 ~~~
+
+#### Kotlin
+~~~kotlin
+class MainActivity : AppCompatActivity() {  
+  
+    override fun onCreate(savedInstanceState: Bundle?) {  
+        super.onCreate(savedInstanceState) 
+        setContentView(R.layout.main) 
+        //Add a Map View to your XML layout  
+        val mapmyIndiaMapView: MapmyIndiaMapView = findViewById(R.id.mapview)  
+        val mapView: MapView = mapmyIndiaMapView.mapView 
+
+		//if you want to create map view Instance dynamically
+		val mapmyIndiaMapView = MapmyIndiaMapView(this)  
+        val mapView: MapView = mapmyIndiaMapView.mapView 
+        setContentView(mapmyIndiaMapView) 
+  }  
+}
+~~~
 If you want to use MapView with Fragment, use the following
-    
+#### Java
 ~~~java
 @Override  
 public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {  
@@ -55,11 +76,34 @@ public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle sa
 		return view;  
 }
 ~~~
+
+#### Kotlin
+~~~kotlin
+  
+override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View? {  
+   //Dynamically
+    val mapmyIndiaMapView = MapmyIndiaMapView(inflater!!.context)  
+    val mMapView = mapmyIndiaMapView.mapView  
+    return mapmyIndiaMapView  
+  
+   //from layout  
+    val view: View = inflater.inflate(R.layout.mapview, container, false)  
+    val mMapView = (view.findViewById<View>(R.id.mapview) as MapmyIndiaMapView).mapView  
+    return view  
+}
+~~~
 - Set Map Center
 
+#### Java
 ~~~java
  GeoPoint geoPoint= new GeoPoint(48.8583, 22.944);
  mMapView.setCenter(geoPoint);
+~~~
+
+#### Kotlin
+~~~kotlin
+val geoPoint = GeoPoint(48.8583, 22.944);  
+mMapView.setCenter(geoPoint)
 ~~~
 ## Map Interactions
 The MapmyIndia Maps Android SDK allows you to define interactions that you can activate on the map to enable gestures and click events. The following interactions are supported –
@@ -70,6 +114,7 @@ You can disable zoom gestures by calling mMapView.setMultiTouchControls(false). 
 
 ### Scroll Events
 The map can be panned by simply dragging it around with a finger.
+#### Java
 ~~~java
 mMapView.setMapListener(new MapListener() {  
     @Override  
@@ -85,8 +130,23 @@ mMapView.setMapListener(new MapListener() {
 });
 ~~~
 
+#### Kotlin
+~~~kotlin
+mMapView.setMapListener(object : MapListener {  
+    override fun onScroll(event: ScrollEvent?): Boolean {  
+        return false  
+    }  
+  
+    override fun onZoom(event: ZoomEvent?): Boolean {  
+        //this method captures the zoom event by the user.  
+        return false  
+    }  
+})
+~~~
+
 ### Current Location
 Get the current user location using the GpsLocationProvider class.
+#### Java
 ~~~java
   UserLocationOverlay mLocationOverlay;
   this.mLocationOverlay = new UserLocationOverlay(new GpsLocationProvider(getActivity()), mMapView); 
@@ -96,13 +156,22 @@ Get the current user location using the GpsLocationProvider class.
   mMapView.invalidate();
 ~~~
 
-
+#### Kotlin
+~~~kotlin
+var mLocationOverlay: UserLocationOverlay? = null
+mLocationOverlay = UserLocationOverlay(GpsLocationProvider(activity), mMapView)  
+mLocationOverlay?.setCurrentLocationResId(R.drawable.ic_launcher)
+mLocationOverlay?.enableMyLocation()
+mMapView?.overlays?.add(mLocationOverlay)
+mMapView?.invalidate()
+~~~
 
 ## Map Events
 The SDK allows you to listen to certain events on the map. For example-
 
 ### Map Click/Long Press
 If you want to respond to a user tapping on a point on the map, you can use a MapEventsOverlay which you need to add on the map as an Overlay –
+#### Java
 ~~~java
 MapEventsOverlay mapEventsOverlay = new MapEventsOverlay(getActivity(), new MapEventsReceiver() {  
     @Override  
@@ -118,11 +187,29 @@ MapEventsOverlay mapEventsOverlay = new MapEventsOverlay(getActivity(), new MapE
 mMapView.getOverlays().add(mapEventsOverlay);  
 mMapView.invalidate();
 ~~~
+
+#### Kotlin
+~~~kotlin
+  
+val mapEventsOverlay = MapEventsOverlay(activity, object : MapEventsReceiver {  
+    override fun singleTapConfirmedHelper(p: GeoPoint): Boolean {  
+        return true  
+    }  
+  
+    override fun longPressHelper(p: GeoPoint): Boolean {  
+        return true  
+    }  
+})  
+mMapView!!.overlays.add(mapEventsOverlay)  
+mMapView!!.invalidate()
+~~~
+
 ## Map Overlays
 The code samples that are part of the SDK detail out the usage of all the following features. It.s recommended that you browse the samples before integrating the SDK with your project. Feel free to reuse the code in the samples for your application.
 ### Markers
 ***Add a Marker***
 Add markers to the map by following these steps –
+#### Java
 ~~~java
  Marker marker= new Marker(mMapView); 
  marker.setPosition(geoPoint); 
@@ -130,11 +217,26 @@ Add markers to the map by following these steps –
  mMapView.getOverlays().add(marker);
  mMapView.invalidate();
 ~~~
+#### Kotlin
+~~~kotlin
+val marker = Marker(mMapView)  
+marker.position = geoPoint
+marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)  
+mMapView.overlays.add(marker)
+mMapView.invalidate()
+~~~
 ***Remove a Marker***
+#### Java
 ~~~java
  marker.remove(mMapView);
 ~~~
+
+#### Kotlin
+~~~kotlin
+marker.remove(mMapView)
+~~~
 ***Customize a Marker***
+#### Java
 ~~~java
 BasicInfoWindow infoWindow = new BasicInfoWindow(R.layout.tooltip, mMapView); 
 //infowindow gets displayed when you click on the marker. 
@@ -144,26 +246,64 @@ marker.setTitle("Title(if any)");
 marker.setDescription("Description(if any)"); 
 marker.setSubDescription("Sub-Description(if any)");
 ~~~
+
+#### Kotlin
+~~~kotlin
+val infoWindow = BasicInfoWindow(R.layout.tooltip, mMapView)  
+//infowindow gets displayed when you click on the marker. 
+infoWindow.setTipColor(resources.getColor(R.color.base_color))
+marker.title = "Title(if any)"
+marker.description = "Description(if any)"
+marker.subDescription = "Sub-Description(if any)"
+~~~
 ***Change default marker icon***
+#### Java
 ~~~java
 marker.setIcon(R.drawable.yourIcon);
 ~~~
+
+#### Kotlin
+~~~kotlin
+marker.icon = R.drawable.yourIcon
+~~~
 ***Marker Opacity***
+#### Java
 ~~~java
-marker.setAlpha(float);
+marker.setAlpha(0.2f);
+~~~
+
+#### Kotlin
+~~~kotlin
+marker.alpha = 0.2f
 ~~~
 ### Info Windows
 Add an info window that opens after a marker tap with the following lines of code –
+#### Java
 ~~~java
  BasicInfoWindow infoWindow = new BasicInfoWindow(R.layout.tooltip, mMapView);
  infoWindow.setTipColor(getResources().getColor(R.color.base_color)); 
- Marker marker = new Marker(mMapView); marker.setTitle(title); 
+ Marker marker = new Marker(mMapView); 
+ marker.setTitle(title); 
  marker.setDescription(description); 
  marker.setSubDescription(subdescription); 
  marker.setPosition(geoPoint); 
  marker.setInfoWindow(infoWindow); 
  mMapView.getOverlays().add(marker); 
  mMapView.invalidate();
+~~~
+
+#### Kotlin
+~~~kotlin
+val infoWindow = BasicInfoWindow(R.layout.tooltip, mMapView)  
+infoWindow.setTipColor(resources.getColor(R.color.base_color))  
+val marker = Marker(mMapView)  
+marker.title = title  
+marker.description = description  
+marker.subDescription = subDescription  
+marker.position = geoPoint  
+marker.infoWindow = infoWindow  
+mMapView?.overlays?.add(marker)  
+mMapView?.invalidate()
 ~~~
 ### Tooltips
 You can customize the default tooltip by editing the tooltip.xml file in the layout folder of demo app or by copying the code snippet below. Do not change the ID values.
@@ -224,6 +364,7 @@ android:orientation="vertical">
 ~~~
 ### Marker Clustering
 Add a cluster of markers that automatically expands and collapses using the following code –
+#### Java
 ~~~java
 MarkerClusterer markerClusterer = new MarkerClusterer(getActivity()); 
 markerClusterer.setColor(getResources().getColor(R.color.green_color)); 
@@ -247,22 +388,68 @@ for (MarkerModel markerModel : markerModels) {//for MarkerModel please refer dem
   mMapView.getOverlays().add(markerClusterer); 
   mMapView.invalidate(); 
 ~~~
+
+#### Kotlin
+~~~kotlin
+val markerClusterer = MarkerClusterer(context)  
+markerClusterer.setColor(resources.getColor(R.color.green_color))  
+markerClusterer.mAnchorV = Marker.ANCHOR_CENTER  
+markerClusterer.mTextAnchorV = Marker.ANCHOR_CENTER   
+markerClusterer.setTextSize(12)    
+val points: ArrayList<GeoPoint> = ArrayList()  
+markerModels.forEach {  
+    val marker = Marker(mMapView)  
+    marker.title = it.title  
+    marker.description = it.description  
+    marker.subDescription = it.subDescription  
+    marker.position = it.geoPoint  
+    marker.icon = resources.getDrawable(R.drawable.marker_selected)  
+    marker.infoWindow = null  
+    marker.relatedObject = it  
+    markerClusterer.add(marker)  
+    points.add(it.geoPoint)  
+}  
+mMapView?.setBounds(points)  
+mMapView?.overlays?.add(markerClusterer)
+mMapView.invalidate()
+~~~
 ### Polylines
 ***Add a Polyline***
 You can draw polylines to represent routes and other contiguous straight lines on the map
+#### Java
 ~~~java
 ArrayList geoPoints = new ArrayList<>(); 
 PathOverlay pathOverlay = new PathOverlay(getActivity()); 
 pathOverlay.setColor(getResources().getColor(R.color.base_color)); 
-pathOverlay.setWidth(10); pathOverlay.setPoints(geoPoints); 
+pathOverlay.setWidth(10); 
+pathOverlay.setPoints(geoPoints); 
 mMapView.getOverlays().add(pathOverlay); 
 mMapView.invalidate();
 ~~~
+
+#### Kotlin
+~~~kotlin
+val geoPoints: ArrayList<GeoPoint> = ArrayList()
+val pathOverlay: PathOverlay = PathOverlay(activity)  
+pathOverlay.color = resources.getColor(R.color.base_color)  
+pathOverlay.width = 10.0f  
+pathOverlay.points = geoPoints  
+mMapView?.overlays?.add(pathOverlay)  
+mMapView?.postInvalidate()
+~~~
+
 ***Remove a Polyline***
+#### Java
 ~~~java
 mMapView.getOverlays().remove(pathOverlay);
 ~~~
+
+#### Kotlin
+~~~kotlin
+mMapView?.overlays?.remove(pathOverlay)
+~~~
 ***Customize a Polyline***
+#### Java
 ~~~java
 pathOverlay.setDescription("hi polyline"); 
 pathOverlay.setTitle("set_title"); 
@@ -270,14 +457,32 @@ pathOverlay.setSubDescription("set_subDescription");
 pathOverlay.setInfoWindow(yourInfoWindow); 
 pathOverlay.setImageUrl("Urlstring");
 ~~~
+#### Kotlin
+~~~kotlin
+pathOverlay.description = "hi polyline"  
+pathOverlay.title = "set_title"  
+pathOverlay.subDescription = "set_subDescription"  
+pathOverlay.infoWindow = yourInfoWindow  
+pathOverlay.imageUrl = "Urlstring"
+~~~
 ### Polygons
 ***Add a Polygon***
+#### Java
 ~~~java
  Polygon polygon = new Polygon(getActivity());
  polygon.setPoints(geoPoints); 
  polygon.setFillColor(Color.BLUE); 
  mMapView.getOverlays().add(polygon); 
  mMapView.invalidate();
+~~~
+
+#### Kotlin
+~~~kotlin
+val polygon = Polygon(activity)  
+polygon.fillColor = Color.BLUE  
+polygon.points = geoPoints
+mMapView.overlays.add(polygon)  
+mMapView.setBounds(points)
 ~~~
 For any queries and support, please contact: 
 
