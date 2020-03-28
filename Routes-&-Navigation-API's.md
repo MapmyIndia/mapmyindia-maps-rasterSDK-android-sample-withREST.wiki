@@ -1,3 +1,4 @@
+
 ﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 
@@ -6,7 +7,7 @@
 ## Routing API
 
 Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
-
+#### Java
 ~~~java
 MapmyIndiaDirections.builder()  
         .origin(startPointLocal)  
@@ -19,13 +20,34 @@ MapmyIndiaDirections.builder()
             @Override  
             public void onResponse(Call<DirectionsResponse> call, Response<DirectionsResponse> response) {  
                 //handle response   
-		    }  
+	    }  
   
             @Override  
-		    public void onFailure(Call<DirectionsResponse> call, Throwable t) {  
-                t.printStackTrace();  
-			}  
+            public void onFailure(Call<DirectionsResponse> call, Throwable t) {  
+                 t.printStackTrace();  
+	    }  
         });
+~~~
+
+#### Kotlin
+~~~kotlin
+MapmyIndiaDirections.builder()  
+        .origin(startPointLocal)  
+        .steps(true)  
+        .resource(DirectionsCriteria.RESOURCE_ROUTE_ETA)  
+        .profile(DirectionsCriteria.PROFILE_DRIVING)  
+        .overview(DirectionsCriteria.OVERVIEW_FULL)  
+        .destination(endPointLocal)  
+        .build()  
+        .enqueueCall(object : Callback<DirectionsResponse> {  
+  
+            override fun onResponse(call: Call<DirectionsResponse>, response: Response<DirectionsResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
@@ -129,10 +151,9 @@ Adding driving directions API would help to add predicted travel time & duration
 
 Get driving time and distance between a center point and up to 10 destination points using MapmyIndia Maps [Distance API](http://www.mapmyindia.com/api/v3/docs/distance-api).
 
-
+#### Java
 ~~~java
 MapmyIndiaDistanceMatrix.builder()  
-        .clientAppName("APP")  
         .profile(DirectionsCriteria.PROFILE_DRIVING)  
         .resource(DirectionsCriteria.RESOURCE_DISTANCE)  
         .coordinate(Point.fromLngLat(80.502113, 8.916787))  
@@ -140,15 +161,33 @@ MapmyIndiaDistanceMatrix.builder()
         .build()  
         .enqueueCall(new Callback<DistanceResponse>() {  
             @Override  
-		    public void onResponse(Call<DistanceResponse> call, Response<DistanceResponse> response) {  
+	    public void onResponse(Call<DistanceResponse> call, Response<DistanceResponse> response) {  
                 //handle response    
-		    }  
+	    }  
   
             @Override  
-		    public void onFailure(Call<DistanceResponse> call, Throwable t) {  
+	    public void onFailure(Call<DistanceResponse> call, Throwable t) {  
                 t.printStackTrace();  
-		    }  
+	    }  
         });
+~~~
+#### Kotlin
+~~~kotlin
+MapmyIndiaDistanceMatrix.builder()  
+        .profile(DirectionsCriteria.PROFILE_DRIVING)  
+        .resource(DirectionsCriteria.RESOURCE_DISTANCE)  
+        .coordinate(Point.fromLngLat(80.502113, 8.916787))  
+        .coordinate(Point.fromLngLat(28.5505073, 77.2689367))  
+        .build()  
+        .enqueueCall(object : Callback<DistanceResponse> {  
+  
+            override fun onResponse(call: Call<DistanceResponse>, response: Response<DistanceResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<DistanceResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameter
 #### Manadatory  Parameter
